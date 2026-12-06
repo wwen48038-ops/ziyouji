@@ -1,0 +1,160 @@
+/* 课本同步（keben）模块样式：所有选择器以 .m-keben 开头 */
+.m-keben .m-keben__panel[hidden] { display: none; }
+
+/* 单元卡片 */
+.m-keben .m-keben__unit { min-width: 0; }
+.m-keben .m-keben__lessons,
+.m-keben .m-keben__list { margin: var(--sp-2) 0 0; padding-left: 1.2em; }
+.m-keben .m-keben__lessons li,
+.m-keben .m-keben__list li { margin: var(--sp-1) 0; overflow-wrap: anywhere; }
+.m-keben .m-keben__gist { color: inherit; opacity: .85; }
+
+/* 册标题 + 版本标签；本模块里的 zy-tag 允许换行，防止窄屏撑破 */
+.m-keben .m-keben__booktitle { gap: var(--sp-2) var(--sp-3); }
+.m-keben .m-keben__booktitle > h2,
+.m-keben .m-keben__booktitle > h3 { min-width: 0; overflow-wrap: anywhere; }
+.m-keben .zy-tag { white-space: normal; max-width: 100%; }
+.m-keben .m-keben__unit .zy-fine { margin-top: var(--sp-1); }
+
+/* 重点字分组 */
+.m-keben .m-keben__groups { gap: var(--sp-5); }
+.m-keben .m-keben__group { gap: var(--sp-3); min-width: 0; }
+.m-keben .m-keben__group .zy-eyebrow { margin: 0; }
+.m-keben .m-keben__lesson-title {
+  margin: 0; font-family: var(--font-kai); font-size: var(--fs-2); font-weight: 600;
+  color: var(--ink-2); padding-left: var(--sp-3); border-left: 3px solid var(--accent);
+  overflow-wrap: anywhere;
+}
+.m-keben .m-keben__group .zy-grid--chars { grid-template-columns: repeat(auto-fill, minmax(min(68px, 100%), 1fr)); gap: var(--sp-2); }
+
+/* 字卡区 */
+.m-keben .m-keben__charcard:empty { display: none; }
+.m-keben .m-keben__charcard-in {
+  display: flex; flex-wrap: wrap; gap: var(--sp-5); align-items: center;
+  animation: m-keben-in 360ms var(--ease);
+}
+.m-keben .m-keben__tianwrap { flex: 0 1 160px; width: 160px; max-width: 100%; }
+.m-keben .m-keben__charinfo { flex: 1 1 220px; min-width: 0; }
+.m-keben .m-keben__py { font-size: var(--fs-4); margin: 0; }
+.m-keben .m-keben__word { font-size: var(--fs-3); }
+
+/* 通栏深色带：扣掉竖向滚动条宽度（--m-keben-sb 由脚本量出），否则会横向多出半个滚动条宽 */
+.m-keben .m-keben__band {
+  margin-inline: calc(50% - 50vw + var(--m-keben-sb, 0px) / 2);
+  padding-inline: max(20px, calc(50vw - var(--m-keben-sb, 0px) / 2 - 540px));
+}
+.m-keben .m-keben__band-in { min-width: 0; }
+.m-keben .m-keben__band .zy-split > * { min-width: 0; }
+
+/* 时间线 */
+.m-keben .m-keben__timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.m-keben .m-keben__timeline::before {
+  content: ""; position: absolute; left: 27px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--line);
+}
+.m-keben .m-keben__tl-item {
+  position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--sp-3); align-items: start; margin-bottom: var(--sp-4);
+}
+.m-keben .m-keben__tl-grade {
+  position: relative; z-index: 1; justify-self: center;
+  font-family: var(--font-kai); font-size: var(--fs-2);
+  background: var(--paper); color: var(--accent);
+  border: 2px solid var(--accent); border-radius: 999px;
+  padding: 2px 8px; margin-top: var(--sp-3); white-space: nowrap;
+}
+.m-keben .m-keben__tl-card { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-2); align-items: flex-start; }
+.m-keben .m-keben__tl-card .zy-h3,
+.m-keben .m-keben__tl-card .zy-p { margin: 0; overflow-wrap: anywhere; }
+
+/* 翻转卡片 */
+.m-keben .m-keben__flipcard { min-width: 0; gap: var(--sp-2); }
+.m-keben .m-keben__flip {
+  display: block; width: 100%; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+  perspective: 900px; border-radius: var(--r-m);
+}
+.m-keben .m-keben__flip:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.m-keben .m-keben__flip-in {
+  display: grid; transform-style: preserve-3d;
+  transition: transform 500ms var(--ease);
+}
+.m-keben .m-keben__face {
+  grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--sp-2);
+  min-height: 190px; padding: var(--sp-5); border-radius: var(--r-m);
+  border: 1px solid var(--line); background: var(--paper-2);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  overflow-wrap: anywhere; min-width: 0;
+}
+.m-keben .m-keben__back { transform: rotateY(180deg); background: var(--night); color: var(--on-night); border-color: var(--night-2); }
+.m-keben .m-keben__back .zy-fine { color: var(--on-night-2); }
+/* 深色背面上的类型标签、浅色正面上的出处小字原本太淡，提高对比度 */
+.m-keben .m-keben__back .zy-tag { color: var(--on-night-2); border-color: var(--on-night-2); }
+.m-keben .m-keben__front .zy-muted,
+.m-keben .m-keben__front .zy-fine { color: var(--ink-2); }
+.m-keben .m-keben__flip.is-flipped .m-keben__flip-in { transform: rotateY(180deg); }
+.m-keben .m-keben__big { font-size: var(--fs-5); line-height: 1; color: var(--accent); }
+.m-keben .m-keben__back .m-keben__big { color: var(--jin); }
+.m-keben .m-keben__quote { font-size: var(--fs-3); line-height: 1.6; text-wrap: pretty; }
+.m-keben .m-keben__em {
+  background: none; color: var(--accent); font-weight: 700;
+  border-bottom: 2px solid var(--accent);
+}
+.m-keben .m-keben__line { font-size: var(--fs-2); line-height: 1.6; }
+.m-keben .m-keben__kid {
+  font-family: var(--font-ui); font-size: var(--fs-1); line-height: 1.6; color: var(--on-night);
+  padding: var(--sp-2) var(--sp-3); border-radius: var(--r-s); background: var(--night-2);
+}
+.m-keben .m-keben__ex { display: block; }
+.m-keben .m-keben__face .zy-tag { align-self: flex-start; }
+
+/* 减少动效：不做 3D，直接切换 */
+.m-keben .m-keben--reduced .m-keben__flip-in { transform: none !important; transition: none; }
+.m-keben .m-keben--reduced .m-keben__back { transform: none; display: none; }
+.m-keben .m-keben--reduced .m-keben__flip.is-flipped .m-keben__front { display: none; }
+.m-keben .m-keben--reduced .m-keben__flip.is-flipped .m-keben__back { display: flex; }
+.m-keben .m-keben--reduced .m-keben__charcard-in { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .m-keben .m-keben__flip-in { transform: none !important; transition: none; }
+  .m-keben .m-keben__back { transform: none; display: none; }
+  .m-keben .m-keben__flip.is-flipped .m-keben__front { display: none; }
+  .m-keben .m-keben__flip.is-flipped .m-keben__back { display: flex; }
+  .m-keben .m-keben__charcard-in { animation: none; }
+  .m-keben .m-keben__step { transition: none; }
+}
+
+/* 识字阶梯 */
+.m-keben .m-keben__ladder {
+  display: flex; align-items: flex-end; gap: var(--sp-2);
+  height: 260px; padding: var(--sp-3) 0 0; border-bottom: 2px solid var(--ink-3); min-width: 0;
+}
+.m-keben .m-keben__step {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-start;
+  align-items: center; gap: 2px; padding: var(--sp-2) 2px;
+  border-radius: var(--r-s) var(--r-s) 0 0;
+  background: var(--paper-3); color: var(--ink-2); text-align: center;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+}
+.m-keben .m-keben__step.is-past { background: var(--paper-2); }
+.m-keben .m-keben__step.is-on { background: var(--accent); color: var(--paper); transform: translateY(-4px); }
+.m-keben .m-keben__step-num { font-family: var(--font-kai); font-size: var(--fs-3); line-height: 1.2; }
+.m-keben .m-keben__step-label { font-size: var(--fs-0); font-family: var(--font-ui); }
+.m-keben .m-keben__step-grade { font-size: var(--fs-0); font-family: var(--font-ui); opacity: .8; }
+.m-keben .m-keben__step.is-on .m-keben__step-grade { opacity: 1; }
+.m-keben .m-keben__ladder-wrap > * { min-width: 0; }
+.m-keben .m-keben__steplist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-keben .m-keben__stepinfo { padding: var(--sp-3) var(--sp-4); border-left: 3px solid var(--line); }
+.m-keben .m-keben__stepinfo.is-on { border-left-color: var(--accent); background: var(--paper-2); border-radius: 0 var(--r-s) var(--r-s) 0; }
+.m-keben .m-keben__stepinfo .zy-p,
+.m-keben .m-keben__stepinfo .zy-fine { margin: 0; }
+.m-keben .m-keben__cheer { margin: 0; }
+
+@keyframes m-keben-in { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 480px) {
+  .m-keben .m-keben__ladder { height: 220px; }
+  .m-keben .m-keben__step-num { font-size: var(--fs-2); }
+  .m-keben .m-keben__face { padding: var(--sp-4); }
+  .m-keben .m-keben__step-label, .m-keben .m-keben__step-grade { font-size: 11px; }
+  .m-keben .m-keben__charcard-in { padding: var(--sp-4); gap: var(--sp-4); }
+}

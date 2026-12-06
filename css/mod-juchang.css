@@ -1,0 +1,268 @@
+/* 剧里识字（juchang）模块样式：所有选择器以 .m-juchang 开头 */
+
+.m-juchang .m-juchang-intro { margin-top: var(--sp-4); }
+
+/* ---------- 戏单 ---------- */
+.m-juchang .m-juchang-scroller {
+  display: flex;
+  gap: var(--sp-6);
+  align-items: flex-start;
+  padding-bottom: var(--sp-4);
+}
+.m-juchang .m-juchang-group {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.m-juchang .m-juchang-group__label {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-1);
+  color: var(--zhe);
+  padding-bottom: var(--sp-2);
+  border-bottom: 2px solid var(--jin);
+  max-width: 100%;
+}
+.m-juchang .m-juchang-group__label--soft { color: var(--ink-3); border-bottom-color: var(--line); }
+.m-juchang .m-juchang-group__cards {
+  display: flex;
+  gap: var(--sp-4);
+}
+
+.m-juchang .m-juchang-bill {
+  flex: 0 0 auto;
+  width: 132px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-5) var(--sp-3) var(--sp-4);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--paper-3);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  scroll-snap-align: center;
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease), border-color 300ms var(--ease);
+}
+.m-juchang .m-juchang-bill--classic { background: var(--paper-2); }
+.m-juchang .m-juchang-bill:hover { transform: translateY(-4px); }
+.m-juchang .m-juchang-bill:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.m-juchang .m-juchang-bill.is-on,
+.m-juchang .m-juchang-bill[aria-pressed="true"] {
+  border-color: var(--zhu);
+  box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 7px var(--zhu);
+  transform: translateY(-6px);
+}
+.m-juchang .m-juchang-bill__title {
+  writing-mode: vertical-rl;
+  font-family: var(--font-brush);
+  font-size: var(--fs-4);
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+  max-height: 220px;
+  color: var(--ink);
+}
+.m-juchang .m-juchang-bill__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-0);
+  color: var(--ink-2);
+  border-top: 1px solid var(--paper-3);
+  padding-top: var(--sp-2);
+  width: 100%;
+}
+
+.m-juchang .m-juchang-nav { margin-top: calc(-1 * var(--sp-2)); }
+.m-juchang .m-juchang-counter { font-size: var(--fs-1); }
+
+/* ---------- 细看 ---------- */
+.m-juchang .m-juchang-detail { margin-top: var(--sp-4); }
+.m-juchang .m-juchang-detail__title { margin: 0; }
+.m-juchang .m-juchang-row {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+}
+.m-juchang .m-juchang-row .zy-seal { flex: 0 0 auto; margin-top: 3px; }
+.m-juchang .m-juchang-row .zy-p { margin: 0; min-width: 0; }
+.m-juchang .m-juchang-points { margin-top: var(--sp-3); }
+.m-juchang .m-juchang-point {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  background: var(--paper);
+}
+.m-juchang .m-juchang-point .zy-p { margin: 0; }
+.m-juchang .m-juchang-point__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.m-juchang .m-juchang-point__big {
+  font-family: var(--font-kai);
+  font-size: var(--fs-5);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.m-juchang .m-juchang-point__big--long { font-size: var(--fs-4); }
+.m-juchang .m-juchang-fact {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--paper-2);
+  border-radius: var(--r-s);
+  border-left: 3px solid var(--lv);
+}
+.m-juchang .m-juchang-parent {
+  margin-top: var(--sp-3);
+  padding: var(--sp-4);
+  border: 1px solid var(--warn);
+  border-left-width: 5px;
+  border-radius: var(--r-s);
+  background: var(--paper-2);
+}
+.m-juchang .m-juchang-parent__label {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-1);
+  font-weight: 700;
+  color: var(--zhe);
+}
+.m-juchang .m-juchang-parent__text.zy-fine {
+  margin: 0;
+  font-size: var(--fs-1);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* ---------- 小剧场 ---------- */
+.m-juchang .m-juchang-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--sp-5);
+  align-items: start;
+}
+.m-juchang .m-juchang-play h3 { margin: 0; }
+.m-juchang .m-juchang-play .zy-p { margin: 0; }
+
+/* 十二时辰钟 */
+.m-juchang .m-juchang-clock {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+@supports not (aspect-ratio: 1 / 1) { .m-juchang .m-juchang-clock::after { content: ""; display: block; padding-top: 100%; } }
+.m-juchang .m-juchang-clock__svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.m-juchang .m-juchang-clock__seg {
+  fill: var(--paper-2);
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  transition: fill 300ms var(--ease);
+}
+.m-juchang .m-juchang-clock__seg.is-now { fill: var(--jin); }
+.m-juchang .m-juchang-clock__seg.is-picked { fill: var(--lv); }
+.m-juchang .m-juchang-clock__seg.is-now.is-picked { fill: var(--zhe); }
+.m-juchang .m-juchang-clock__hub { fill: var(--night); }
+.m-juchang .m-juchang-clock__hubtext {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-brush);
+  font-size: var(--fs-5);
+  color: var(--on-night);
+  pointer-events: none;
+}
+.m-juchang .m-juchang-clock__btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px; height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-kai);
+  font-size: var(--fs-3);
+  cursor: pointer;
+}
+.m-juchang .m-juchang-clock__seg { cursor: pointer; }
+.m-juchang .m-juchang-clock__btn:hover { background: var(--paper); }
+.m-juchang .m-juchang-clock__btn[aria-pressed="true"]:hover { background: transparent; }
+.m-juchang .m-juchang-clock__btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.m-juchang .m-juchang-clock__btn[aria-pressed="true"] { color: var(--paper); font-weight: 700; }
+.m-juchang .m-juchang-clock__btn.is-now { font-weight: 700; }
+.m-juchang .m-juchang-clock__now {
+  margin: 0;
+  font-family: var(--font-kai);
+  font-size: var(--fs-3);
+  color: var(--zhe);
+}
+.m-juchang .m-juchang-clock__info { min-height: 3.4em; }
+.m-juchang .m-juchang-clock__wu {
+  display: block;
+  margin-top: var(--sp-2);
+  color: var(--qing);
+}
+
+/* 配对 */
+.m-juchang .m-juchang-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--sp-3);
+}
+.m-juchang .m-juchang-pair__col { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
+.m-juchang .m-juchang-pair__word { font-size: var(--fs-3); }
+.m-juchang .m-juchang-pair__mean { font-size: var(--fs-1); white-space: normal; text-align: left; line-height: 1.4; }
+.m-juchang .m-juchang-pair button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.m-juchang .m-juchang-pair button.is-ok { opacity: 0.75; }
+.m-juchang .m-juchang-pair button.is-bad { animation: m-juchang-shake 400ms var(--ease); }
+@keyframes m-juchang-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* 读音题 */
+.m-juchang .m-juchang-quiz {
+  margin: 0;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.m-juchang .m-juchang-quiz__item .zy-row { margin-top: var(--sp-2); }
+.m-juchang .m-juchang-quiz__why:empty { display: none; }
+.m-juchang .m-juchang-quiz__why { margin-top: var(--sp-2) !important; color: var(--ink-2); }
+
+/* 节目单、找茬 */
+.m-juchang .m-juchang-prog h3 { margin-top: 0; }
+.m-juchang .m-juchang-form { max-width: 640px; }
+
+/* 窄屏 */
+@media (max-width: 480px) {
+  .m-juchang .m-juchang-bill { width: 112px; min-height: 260px; }
+  .m-juchang .m-juchang-bill__title { font-size: var(--fs-3); max-height: 190px; }
+  .m-juchang .m-juchang-stage { grid-template-columns: minmax(0, 1fr); }
+  .m-juchang .m-juchang-group__label { max-width: 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-juchang .m-juchang-bill,
+  .m-juchang .m-juchang-clock__seg { transition: none; }
+  .m-juchang .m-juchang-bill:hover,
+  .m-juchang .m-juchang-bill.is-on,
+  .m-juchang .m-juchang-bill[aria-pressed="true"] { transform: none; }
+  .m-juchang .m-juchang-pair button.is-bad { animation: none; }
+}

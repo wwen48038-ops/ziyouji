@@ -1,0 +1,169 @@
+/* 研学营 yanxue 模块样式：所有选择器以 .m-yanxue 开头 */
+
+/* —— 分步向导 —— */
+.m-yanxue .yx-steps {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: var(--sp-2);
+}
+.m-yanxue .yx-step {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-1);
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper); color: var(--ink-2);
+  font: inherit; font-family: var(--font-ui); font-size: var(--fs-0);
+  min-height: 36px; /* 手指好点 */
+  cursor: pointer;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease);
+}
+.m-yanxue .yx-step__n {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--paper-2); color: var(--ink-2);
+}
+.m-yanxue .yx-step.is-done .yx-step__n { background: var(--ok); color: var(--paper); }
+.m-yanxue .yx-step.is-on { border-color: var(--accent); color: var(--ink); }
+.m-yanxue .yx-step.is-on .yx-step__n { background: var(--accent); color: var(--paper); }
+.m-yanxue .yx-step:hover { transform: translateY(-1px); }
+.m-yanxue .yx-step:focus-visible,
+.m-yanxue .yx-char:focus-visible,
+.m-yanxue .yx-note:focus-visible,
+.m-yanxue .yx-report:focus-visible,
+.m-yanxue .yx-check input:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+.m-yanxue .yx-stepbody { min-height: 220px; }
+.m-yanxue .yx-nav { justify-content: flex-start; }
+
+/* 勾选框 */
+.m-yanxue .yx-checks { display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-yanxue .yx-check { display: flex; align-items: center; gap: var(--sp-2); }
+.m-yanxue .yx-check input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.m-yanxue .yx-check label { cursor: pointer; }
+.m-yanxue .yx-safe { align-self: flex-start; }
+
+/* 记录表 */
+.m-yanxue .yx-row {
+  border: 1px solid var(--line); border-radius: var(--r-m);
+  padding: var(--sp-4); background: var(--paper);
+}
+.m-yanxue .yx-row__head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: var(--sp-3);
+}
+.m-yanxue .yx-row__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3);
+}
+@media (max-width: 720px) {
+  .m-yanxue .yx-row__grid { grid-template-columns: 1fr; }
+}
+
+.m-yanxue .yx-missing {
+  margin: 0; padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--warn); background: var(--paper-2); color: var(--ink);
+}
+
+/* 报告预览：宣纸 */
+.m-yanxue .yx-paper {
+  background: var(--paper);
+  background-image: linear-gradient(var(--paper-2) 1px, transparent 1px);
+  background-size: 100% 2.1em;
+  /* 横线要和报告文字的行距对齐：字号与 .yx-report 一致，横线从内容区顶端开始画，落在两行字之间 */
+  font-size: var(--fs-2);
+  background-origin: content-box;
+}
+.m-yanxue .yx-report {
+  margin: 0; white-space: pre-wrap; word-break: break-word;
+  font-family: var(--font-serif); font-size: var(--fs-2); line-height: 2.1;
+  color: var(--ink);
+}
+
+/* —— 各学科任务卡 —— */
+/* 桌面上默认 4 列太窄：五音键的拼音挤出按钮、排序卡里的名字被挤成两行。改为每张卡至少 300px（桌面 3 列） */
+.m-yanxue .yx-tasks { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.m-yanxue .yx-task { display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-yanxue .yx-chargrid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2);
+}
+.m-yanxue .yx-char {
+  aspect-ratio: 1 / 1; min-height: 48px;
+  border: 1px solid var(--line); border-radius: var(--r-s);
+  background: var(--paper); color: var(--ink);
+  /* 用无衬线（黑体类）字体显示：楷体是手写风格，左右不对称，会和题目矛盾 */
+  font-family: var(--font-ui); font-size: var(--fs-4); font-weight: 400;
+  cursor: pointer;
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease);
+}
+.m-yanxue .yx-char:hover { transform: translateY(-2px); }
+.m-yanxue .yx-char.is-ok { background: var(--ok); color: var(--paper); border-color: var(--ok); cursor: default; }
+.m-yanxue .yx-char.is-bad { background: var(--zhu); color: var(--paper); border-color: var(--zhu); }
+.m-yanxue .yx-terms { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.m-yanxue .yx-terms .zy-chip.is-ok { border-color: var(--ok); color: var(--ink); } /* 绿字配浅绿底对比度不够，字改用墨色 */
+.m-yanxue .yx-terms .zy-chip.is-bad { border-color: var(--zhu); color: var(--zhu); }
+
+/* 排序 */
+.m-yanxue .yx-order { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.m-yanxue .yx-order__item {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line); border-radius: var(--r-s); background: var(--paper);
+  transition: border-color 300ms var(--ease), background-color 300ms var(--ease);
+}
+.m-yanxue .yx-order__item.is-ok { border-color: var(--ok); }
+.m-yanxue .yx-order__name { font-size: var(--fs-3); }
+.m-yanxue .yx-order__btns { display: flex; gap: var(--sp-1); flex: none; }
+
+/* 码位 */
+.m-yanxue .yx-code {
+  margin: 0; font-family: var(--font-ui); font-size: var(--fs-3); color: var(--qing);
+  overflow-wrap: anywhere; /* 原来的 break-all 会把“23383”拆成两行 */
+}
+
+/* 五音 */
+.m-yanxue .yx-notes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+.m-yanxue .yx-note {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: var(--sp-2) 0;
+  border: 1px solid var(--line); border-radius: var(--r-s);
+  background: var(--paper); color: var(--ink); cursor: pointer;
+  transition: transform 200ms var(--ease);
+}
+.m-yanxue .yx-note:hover { transform: translateY(-2px); }
+.m-yanxue .yx-note:active { transform: scale(0.96); }
+.m-yanxue .yx-note__c { font-size: var(--fs-4); line-height: 1.1; }
+
+/* —— 小老师 —— */
+.m-yanxue .yx-teachcard { min-height: 120px; display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-yanxue .yx-teachcard__t {
+  margin: 0; font-family: var(--font-kai); font-size: var(--fs-3); line-height: 1.6;
+  animation: yx-in 400ms var(--ease);
+}
+@keyframes yx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* —— 开放问题 —— */
+.m-yanxue .yx-open__q { font-family: var(--font-kai); font-size: var(--fs-3); line-height: 1.5; color: var(--ink); }
+
+/* 手机宽度 */
+@media (max-width: 420px) {
+  .m-yanxue .yx-step__t { display: none; }
+  .m-yanxue .yx-step { padding: var(--sp-1); }
+  .m-yanxue .yx-step.is-on .yx-step__t { display: inline; }
+  .m-yanxue .yx-step.is-on { padding-right: var(--sp-3); }
+  .m-yanxue .yx-notes { gap: var(--sp-1); }
+  /* 375px 下每个音键约 55px 宽，“shāng”要缩小才放得下 */
+  .m-yanxue .yx-note { min-width: 0; overflow: hidden; }
+  .m-yanxue .yx-note .zy-pinyin { font-size: 12px; letter-spacing: 0; }
+  .m-yanxue .yx-order__name { min-width: 0; font-size: var(--fs-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-yanxue .yx-step,
+  .m-yanxue .yx-char,
+  .m-yanxue .yx-note,
+  .m-yanxue .yx-order__item { transition: none; }
+  .m-yanxue .yx-step:hover,
+  .m-yanxue .yx-char:hover,
+  .m-yanxue .yx-note:hover,
+  .m-yanxue .yx-note:active { transform: none; }
+  .m-yanxue .yx-teachcard__t { animation: none; }
+}

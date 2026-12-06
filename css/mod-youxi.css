@@ -1,0 +1,160 @@
+/* 《字游记》youxi 闯关游戏园 */
+
+/* 关卡卡片 */
+.m-youxi .m-youxi__lv {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+}
+.m-youxi .m-youxi__lv.is-on { border-color: var(--zhu); }
+.m-youxi .m-youxi__lv:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.m-youxi .m-youxi__lvname { font-size: var(--fs-4); color: var(--ink); line-height: 1.2; }
+.m-youxi .m-youxi__lvhow { margin: 0; color: var(--ink-2); }
+.m-youxi .m-youxi__lvfoot { justify-content: space-between; width: 100%; margin-top: auto; }
+
+/* 关内 */
+.m-youxi .m-youxi__play { max-width: 720px; margin: 0 auto; }
+.m-youxi .m-youxi__bar { justify-content: space-between; }
+.m-youxi .m-youxi__q {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-4);
+  padding: var(--sp-6) var(--sp-5);
+}
+.m-youxi .m-youxi__q > p { margin: 0; }
+.m-youxi .m-youxi__riddle {
+  font-size: var(--fs-5);
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.m-youxi .m-youxi__sent { font-size: var(--fs-4); line-height: 1.7; color: var(--ink); }
+.m-youxi .m-youxi__word { font-size: var(--fs-6); line-height: 1.3; color: var(--ink); letter-spacing: 0.1em; }
+.m-youxi .m-youxi__dot {
+  color: var(--zhu);
+  -webkit-text-emphasis: dot var(--zhu);
+  text-emphasis: dot var(--zhu);
+  -webkit-text-emphasis-position: under right;
+  text-emphasis-position: under right;
+}
+.m-youxi .m-youxi__blank {
+  display: inline-block;
+  min-width: 1.4em;
+  border-bottom: 3px solid var(--accent);
+  margin: 0 0.15em;
+  color: var(--accent);
+  transition: color 300ms var(--ease);
+}
+.m-youxi .m-youxi__blank--wide { min-width: 3em; }
+.m-youxi .m-youxi__blank.is-filled { color: var(--lv); }
+
+/* 选项 */
+.m-youxi .m-youxi__opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: var(--sp-3);
+  width: 100%;
+  max-width: 520px;
+}
+.m-youxi .m-youxi__opts--text { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.m-youxi .m-youxi__opts--py { grid-template-columns: repeat(2, 1fr); max-width: 360px; }
+/* 拼字的部件固定三个：排成一行，手机上不再剩一个单独掉到第二行 */
+.m-youxi .m-youxi__opts--parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.m-youxi .m-youxi__opt {
+  min-height: 64px;
+  justify-content: center;
+  font-size: var(--fs-3);
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+.m-youxi .m-youxi__opts--char .m-youxi__opt { font-family: var(--font-kai); font-size: var(--fs-5); min-height: 80px; }
+.m-youxi .m-youxi__opts--py .m-youxi__opt { font-size: var(--fs-4); }
+.m-youxi .m-youxi__opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.m-youxi .m-youxi__opt.is-ok { border-color: var(--ok); color: var(--ok); box-shadow: inset 0 0 0 2px var(--ok); opacity: 1; }
+.m-youxi .m-youxi__opt.is-bad { border-color: var(--zhu); color: var(--zhu); box-shadow: inset 0 0 0 2px var(--zhu); opacity: 1; }
+.m-youxi .m-youxi__opt:disabled:not(.is-ok):not(.is-bad) { opacity: 0.5; }
+/* 对错标记贴在按钮右侧的留白里，不占文字的位置：手机上四字答案不会被挤成两行，按钮也不会忽宽忽窄 */
+.m-youxi .m-youxi__opt { position: relative; }
+.m-youxi .m-youxi__opt.is-ok::after,
+.m-youxi .m-youxi__opt.is-bad::after { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); margin: 0; font-size: 14px; line-height: 1; }
+@media (max-width: 340px) {
+  /* 320 宽的小屏按钮窄：标记再靠边、再小一号，免得碰到最长的拼音和拼字部件 */
+  .m-youxi .m-youxi__opt.is-ok::after,
+  .m-youxi .m-youxi__opt.is-bad::after { right: 4px; font-size: 12px; }
+}
+
+/* 拼字 */
+.m-youxi .m-youxi__eq { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--sp-2); }
+.m-youxi .m-youxi__slot,
+.m-youxi .m-youxi__made {
+  width: 72px;
+  height: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-5);
+  border: 2px dashed var(--ink-3);
+  border-radius: var(--r-s);
+  color: var(--ink);
+  background: var(--paper);
+}
+.m-youxi .m-youxi__slot.is-on { border-style: solid; border-color: var(--accent); }
+.m-youxi .m-youxi__slot.is-ok { border-style: solid; border-color: var(--ok); color: var(--ok); }
+.m-youxi .m-youxi__slot.is-bad { border-style: solid; border-color: var(--zhu); color: var(--zhu); }
+.m-youxi .m-youxi__made { border-color: var(--jin); color: var(--ink-3); }
+.m-youxi .m-youxi__made.is-done { border-style: solid; color: var(--ink); }
+.m-youxi .m-youxi__plus { font-size: var(--fs-4); color: var(--ink-3); }
+.m-youxi .m-youxi__tianrow { justify-content: center; }
+.m-youxi .m-youxi__tianrow > .zy-tian { flex: 0 0 auto; }
+.m-youxi .m-youxi__center { justify-content: center; }
+
+/* 反馈 */
+.m-youxi .m-youxi__fb {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  animation: m-youxi-in 360ms var(--ease);
+  /* 滚到反馈区时，上面让开顶栏，下面让开右下角的音乐条，免得“收进笔记本”被盖住 */
+  scroll-margin-top: 64px;
+  scroll-margin-bottom: 80px;
+}
+.m-youxi .m-youxi__fb p { margin: 0; }
+/* 解释文字用墨色：石绿小字在卡片上对比度不够（约 3.9:1） */
+.m-youxi .m-youxi__fb .zy-p { color: var(--ink-2); }
+.m-youxi .m-youxi__verdict { font-size: var(--fs-3); font-weight: 600; }
+.m-youxi .m-youxi__fb.is-ok .m-youxi__verdict { color: var(--ok); }
+.m-youxi .m-youxi__fb.is-bad .m-youxi__verdict { color: var(--zhu); }
+.m-youxi .m-youxi__fbbtns { justify-content: center; }
+
+/* 成绩 */
+.m-youxi .m-youxi__score { font-size: var(--fs-6); line-height: 1.1; color: var(--accent); }
+
+@keyframes m-youxi-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 480px) {
+  .m-youxi .m-youxi__q { padding: var(--sp-5) var(--sp-4); }
+  .m-youxi .m-youxi__riddle { font-size: var(--fs-4); }
+  .m-youxi .m-youxi__sent { font-size: var(--fs-3); }
+  .m-youxi .m-youxi__slot, .m-youxi .m-youxi__made { width: 60px; height: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-youxi .m-youxi__fb { animation: none; }
+  .m-youxi .m-youxi__opt, .m-youxi .m-youxi__blank { transition: none; }
+}

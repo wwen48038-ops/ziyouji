@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字游记</title>
+<meta name="description" content="给中小学生的古风汉字学习站：字源、笔顺、课本同步、剧里识字、诗词、闯关、书法、创意工坊、研学、笔记。">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/audio.css">
+<link rel="stylesheet" href="css/mod-ziyuan.css">
+<link rel="stylesheet" href="css/mod-bishun.css">
+<link rel="stylesheet" href="css/mod-keben.css">
+<link rel="stylesheet" href="css/mod-nianji.css">
+<link rel="stylesheet" href="css/mod-juchang.css">
+<link rel="stylesheet" href="css/mod-shici.css">
+<link rel="stylesheet" href="css/mod-youxi.css">
+<link rel="stylesheet" href="css/mod-shufa.css">
+<link rel="stylesheet" href="css/mod-gongfang.css">
+<link rel="stylesheet" href="css/mod-yanxue.css">
+<link rel="stylesheet" href="css/mod-biji.css">
+<link rel="stylesheet" href="css/mod-yanjiu.css">
+</head>
+<body>
+<nav class="zy-nav" aria-label="全站导航">
+  <div class="zy-nav__in">
+    <button class="zy-nav__brand" id="zy-brand" type="button" aria-label="字游记，回到卷首"><i>字</i>字游记</button>
+    <div class="zy-nav__list" id="zy-nav-list"></div>
+  </div>
+</nav>
+
+<main id="zy-main">
+<section class="home" id="mod-home" aria-label="卷首">
+
+  <header class="hero">
+    <canvas class="hero__ink" id="hero-ink" aria-hidden="true"></canvas>
+    <div class="zy-wrap hero__grid">
+      <div class="hero__text">
+        <p class="zy-eyebrow hero__eyebrow">给中小学生的汉字漫游</p>
+        <h1 class="hero__title">一笔一画，<br>写了<em>三千年</em>。</h1>
+        <p class="hero__sub">《字游记》带你从甲骨文走到今天的课本：看字的来历，练字的笔顺，在古装剧里认字，在游戏里闯关。</p>
+        <div class="zy-row hero__cta">
+          <button class="zy-btn zy-btn--primary" type="button" data-go="ziyuan">从第一站出发</button>
+          <button class="zy-btn hero__ghost" type="button" data-go="bishun">先去练字</button>
+          <button class="zy-btn hero__ghost" type="button" id="hero-music">听一段古风曲</button>
+        </div>
+      </div>
+      <div class="hero__zi">
+        <button class="hero__tian" id="hero-zi" type="button" aria-label="“字”的笔顺，点一下再写一遍"></button>
+        <p class="hero__cap"><b>字</b> zì　点一下，再写一遍</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="evo" id="evo" aria-label="一个字的三千年">
+    <div class="evo__pin">
+      <div class="zy-wrap evo__grid">
+        <div class="evo__left">
+          <p class="zy-eyebrow evo__eyebrow">往下滑，看它怎么变</p>
+          <h2 class="evo__h">一个字，<br>走了三千年。</h2>
+          <div class="zy-row" id="evo-chips" role="group" aria-label="换一个字看"></div>
+          <ol class="evo__steps" id="evo-steps"></ol>
+        </div>
+        <div class="evo__stage">
+          <div class="evo__frame" id="evo-frame"></div>
+          <p class="evo__name" id="evo-name"></p>
+          <p class="evo__desc" id="evo-desc"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="creed" id="creed">
+    <div class="zy-wrap">
+      <p class="creed__text" id="creed-text">汉字不是一堆要死记的笔画。每个字都有来历，有道理，有故事。弄懂了它，就不容易忘。</p>
+    </div>
+  </section>
+
+  <section class="stations" id="stations" aria-label="十站路线">
+    <div class="zy-wrap">
+      <p class="zy-eyebrow">这一路有十站</p>
+      <h2 class="stations__h">想去哪一站，点哪一站。</h2>
+      <div class="stations__grid" id="stations-grid"></div>
+    </div>
+  </section>
+
+  <section class="daily" aria-label="今日一字">
+    <div class="zy-wrap daily__in" id="daily"></div>
+  </section>
+
+</section>
+</main>
+
+<footer class="zy-foot">
+  <div class="zy-wrap zy-foot__in">
+    <div>
+      <b>字游记</b>
+      <p>给中小学生的古风汉字学习站。内容对照统编版语文教材与《义务教育语文课程标准（2022年版）》整理，以五年级为主线。教材正在换新版，请以手中的课本为准。</p>
+      <p>笔记、生字本和印章只保存在这台设备的浏览器里。</p>
+    </div>
+    <div>
+      <p>笔顺动画：开源项目 Hanzi Writer（MIT 许可）；笔画数据来自 Make Me a Hanzi，字形源自文鼎字体（Arphic Public License）。许可全文随站附带：js/hanzi-writer.LICENSE.txt、data/ARPHICPL.TXT。</p>
+      <p>古文字图形为手绘示意；背景音乐由程序用五声音阶现场合成；提到的影视剧只作学习举例，版权归原权利人。</p>
+      <p><button type="button" data-go="yanjiu">给老师和家长：设计依据与参考文献</button></p>
+    </div>
+  </div>
+</footer>
+
+<div id="zy-player"></div>
+
+<script>window.ZY = window.ZY || {}; ZY.offline = true;</script>
+<script src="js/hanzi-writer.min.js"></script>
+<script src="js/core.js"></script>
+<script src="data/strokes/index.js"></script>
+<script src="data/data.js"></script>
+<script src="data/grade-chars.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/mod-ziyuan.js"></script>
+<script src="js/mod-bishun.js"></script>
+<script src="js/mod-nianji.js"></script>
+<script src="js/mod-keben.js"></script>
+<script src="js/mod-juchang.js"></script>
+<script src="js/mod-shici.js"></script>
+<script src="js/mod-youxi.js"></script>
+<script src="js/mod-shufa.js"></script>
+<script src="js/mod-gongfang.js"></script>
+<script src="js/mod-yanxue.js"></script>
+<script src="js/mod-biji.js"></script>
+<script src="js/mod-yanjiu.js"></script>
+<script src="js/home.js"></script>
+<script>ZY.boot();</script>
+</body>
+</html>

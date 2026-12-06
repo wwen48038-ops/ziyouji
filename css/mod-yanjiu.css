@@ -1,0 +1,93 @@
+/* 研究依据（yanjiu）模块样式：所有选择器以 .m-yanjiu 开头；成年人阅读区，正文行宽不超过 38 个汉字 */
+.m-yanjiu .m-yanjiu__root { min-width: 0; }
+.m-yanjiu .m-yanjiu__sec { display: flex; flex-direction: column; gap: var(--sp-4); }
+.m-yanjiu .m-yanjiu__sec + .m-yanjiu__sec { border-top: 1px solid var(--line); }
+/* max-width 用 em，按各自字号算，保证每行不超过 38 个汉字 */
+.m-yanjiu .m-yanjiu__prose { max-width: 38em; }
+.m-yanjiu .zy-p, .m-yanjiu .m-yanjiu__list li { line-height: 1.85; overflow-wrap: anywhere; }
+.m-yanjiu .m-yanjiu__small { font-size: var(--fs-1); }
+
+/* ---------- 对应表 ---------- */
+.m-yanjiu .m-yanjiu__tablewrap { margin-top: var(--sp-2); }
+.m-yanjiu .m-yanjiu__table { width: 100%; border-collapse: collapse; font-size: var(--fs-1); }
+.m-yanjiu .m-yanjiu__table th,
+.m-yanjiu .m-yanjiu__table td {
+  text-align: left; vertical-align: top; padding: var(--sp-3);
+  border-bottom: 1px solid var(--line); line-height: 1.7;
+}
+.m-yanjiu .m-yanjiu__table thead th {
+  font-family: var(--font-ui); font-size: var(--fs-0); color: var(--ink-3); font-weight: 600;
+  border-bottom-color: var(--ink-3);
+}
+.m-yanjiu .m-yanjiu__table td:nth-child(3) { max-width: 24em; }
+.m-yanjiu .m-yanjiu__col { font-family: var(--font-kai); font-size: var(--fs-2); font-weight: 400; color: var(--ink); white-space: nowrap; }
+.m-yanjiu .m-yanjiu__note { display: block; margin-top: var(--sp-1); font-size: var(--fs-0); font-family: var(--font-ui); color: var(--zhe); }
+.m-yanjiu .m-yanjiu__go { text-align: right; white-space: nowrap; }
+.m-yanjiu .m-yanjiu__go .zy-btn + .zy-btn { margin-left: var(--sp-2); }
+.m-yanjiu .m-yanjiu__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.m-yanjiu .m-yanjiu__caveat { font-size: var(--fs-1); color: var(--ink-2); }
+
+/* 窄屏：表格变成卡片列表 */
+@media (max-width: 720px) {
+  .m-yanjiu .m-yanjiu__table thead { display: none; }
+  .m-yanjiu .m-yanjiu__table,
+  .m-yanjiu .m-yanjiu__table tbody,
+  .m-yanjiu .m-yanjiu__table tr,
+  .m-yanjiu .m-yanjiu__table th,
+  .m-yanjiu .m-yanjiu__table td { display: block; width: auto; max-width: none; }
+  .m-yanjiu .m-yanjiu__table tr {
+    border: 1px solid var(--line); border-radius: var(--r-m);
+    padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-3);
+    background: rgba(255, 255, 255, .5);
+  }
+  .m-yanjiu .m-yanjiu__table th,
+  .m-yanjiu .m-yanjiu__table td { border: 0; padding: var(--sp-1) 0; }
+  .m-yanjiu .m-yanjiu__table td[data-label]::before {
+    content: attr(data-label) "："; color: var(--ink-3); font-family: var(--font-ui); font-size: var(--fs-0);
+  }
+  .m-yanjiu .m-yanjiu__col { font-size: var(--fs-3); white-space: normal; }
+  .m-yanjiu .m-yanjiu__go { text-align: left; white-space: normal; padding-top: var(--sp-2); }
+  .m-yanjiu .m-yanjiu__go .zy-btn { margin: var(--sp-1) var(--sp-2) 0 0; }
+  .m-yanjiu .m-yanjiu__go .zy-btn + .zy-btn { margin-left: 0; }
+}
+
+/* ---------- 自己搜一搜 ---------- */
+.m-yanjiu .m-yanjiu__search {
+  max-width: 38em; padding: var(--sp-5);
+  border: 1px solid var(--line); border-radius: var(--r-m); background: rgba(255, 255, 255, .35);
+  display: flex; flex-direction: column; gap: var(--sp-3);
+}
+.m-yanjiu .m-yanjiu__search .zy-input { max-width: 20em; }
+.m-yanjiu .m-yanjiu__links { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: baseline; margin: 0; font-family: var(--font-ui); }
+.m-yanjiu .m-yanjiu__links--sm { font-size: var(--fs-0); margin-top: var(--sp-2); gap: var(--sp-1) var(--sp-3); }
+.m-yanjiu .m-yanjiu__link { color: var(--qing); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.m-yanjiu .m-yanjiu__link:hover { color: var(--accent); }
+.m-yanjiu .m-yanjiu__links--sm .m-yanjiu__link { display: inline-block; padding: 6px 2px; margin: -6px -2px; }
+.m-yanjiu a:focus-visible,
+.m-yanjiu button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- 文献列表：细线分隔，不做卡片 ---------- */
+.m-yanjiu .m-yanjiu__group { margin-top: var(--sp-5); }
+.m-yanjiu .m-yanjiu__group .zy-h3 { font-size: var(--fs-2); color: var(--ink-2); }
+.m-yanjiu .m-yanjiu__papers { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 44em; }
+.m-yanjiu .m-yanjiu__paper { padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.m-yanjiu .m-yanjiu__paper .zy-p { margin-top: var(--sp-2); }
+.m-yanjiu .m-yanjiu__cite { font-size: var(--fs-1); color: var(--ink); line-height: 1.75; overflow-wrap: anywhere; }
+.m-yanjiu .m-yanjiu__check { margin-left: var(--sp-2); color: var(--zhe); border-color: currentColor; vertical-align: 1px; }
+.m-yanjiu .m-yanjiu__hint { color: var(--ink-2); }
+.m-yanjiu .m-yanjiu__hint b { font-weight: 600; color: var(--ink); }
+
+/* ---------- 列表、提示、版本说明 ---------- */
+.m-yanjiu .m-yanjiu__list { padding-left: 1.3em; }
+.m-yanjiu .m-yanjiu__list li { margin: var(--sp-1) 0; }
+.m-yanjiu .m-yanjiu__alert {
+  padding: var(--sp-4) var(--sp-5); border-left: 4px solid var(--warn); border-radius: var(--r-s);
+  background: var(--paper-2); line-height: 1.8; font-weight: 600;
+}
+.m-yanjiu .m-yanjiu__alert b { color: var(--zhe); }
+.m-yanjiu .m-yanjiu__edition { padding: var(--sp-4); border: 1px dashed var(--line); border-radius: var(--r-s); }
+.m-yanjiu .m-yanjiu__edtext { margin-top: var(--sp-2); font-size: var(--fs-0); line-height: 1.8; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* ---------- 怎么用 ---------- */
+.m-yanjiu .m-yanjiu__use { display: flex; flex-direction: column; gap: var(--sp-2); }
+.m-yanjiu .m-yanjiu__use .m-yanjiu__list { font-size: var(--fs-1); }

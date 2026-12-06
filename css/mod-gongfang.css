@@ -1,0 +1,221 @@
+/* 创意工坊 gongfang 的样式：所有选择器以 .m-gongfang 开头，只用设计变量 */
+
+.m-gongfang .gf-panel[hidden] { display: none; }
+
+/* ---------- 我来造字 ---------- */
+.m-gongfang .gf-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.m-gongfang .gf-chip {
+  font-family: var(--font-kai);
+  font-size: var(--fs-3);
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+.m-gongfang .gf-slot {
+  font-family: var(--font-kai);
+  font-size: var(--fs-4);
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  justify-content: center;
+}
+.m-gongfang .gf-plus {
+  font-size: var(--fs-4);
+  color: var(--ink-3);
+}
+.m-gongfang .gf-preview-holder {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+/* 合成预览：两个绝对定位的楷体 span 拼成一个字 */
+.m-gongfang .gf-compose {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  color: var(--ink);
+}
+@supports not (aspect-ratio: 1 / 1) { .m-gongfang .gf-compose { height: 1em; } }
+.m-gongfang .gf-part {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-kai);
+  font-size: .84em;
+  line-height: 1;
+  transition: transform 300ms var(--ease), opacity 300ms var(--ease);
+}
+.m-gongfang .gf-part.is-empty { opacity: 0; }
+.m-gongfang .gf-compose--lr .gf-part { top: 0; bottom: 0; width: 50%; transform: scaleX(.55); }
+.m-gongfang .gf-compose--lr .gf-part--1 { left: 0; transform-origin: 72% 50%; }
+.m-gongfang .gf-compose--lr .gf-part--2 { right: 0; transform-origin: 28% 50%; }
+.m-gongfang .gf-compose--tb .gf-part { left: 0; right: 0; height: 50%; transform: scaleY(.55); }
+.m-gongfang .gf-compose--tb .gf-part--1 { top: 0; transform-origin: 50% 72%; }
+.m-gongfang .gf-compose--tb .gf-part--2 { bottom: 0; transform-origin: 50% 28%; }
+
+.m-gongfang .gf-check {
+  min-height: 2em;
+  padding: var(--sp-3);
+  border-radius: var(--r-s);
+}
+.m-gongfang .gf-check:empty { padding: 0; }
+.m-gongfang .gf-check.is-ok {
+  background: var(--paper-2);
+  border-left: 4px solid var(--ok);
+  color: var(--ink);   /* 全局 .is-ok 会把整段说明染成绿色，在浅底上太淡 */
+}
+.m-gongfang .gf-real {
+  font-family: var(--font-kai);
+  font-size: var(--fs-5);
+  color: var(--accent);
+  line-height: 1;
+}
+.m-gongfang .gf-book > .zy-empty { grid-column: 1 / -1; }   /* 空状态占满整行，别挤在一个窄格里 */
+/* 楷体/宋体里带声调的拼音字母会错位（ū 的横跑到 u 右边），读音框改用界面字体，和 .zy-pinyin 一致 */
+.m-gongfang #gongfang-zao-pinyin { font-family: var(--font-ui); }
+.m-gongfang .gf-book-item { align-items: flex-start; }
+.m-gongfang .gf-book { align-items: start; }
+.m-gongfang .gf-book-title { font-size: var(--fs-3); }
+.m-gongfang .gf-book-item p { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- 我的印章 ---------- */
+.m-gongfang .gf-canvas-wrap {
+  display: flex;
+  justify-content: center;
+}
+.m-gongfang .gf-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: var(--paper);
+  border-radius: var(--r-s);
+}
+.m-gongfang .gf-paper {
+  position: relative;
+  min-height: 360px;
+  border-radius: var(--r-m);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 0 40px var(--paper-3);
+  overflow: hidden;
+}
+.m-gongfang .gf-paper-tip {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-kai);
+  font-size: var(--fs-4);
+  opacity: .5;
+  transform: translateY(-50%);
+}
+.m-gongfang .gf-stamp {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  transform: rotate(var(--gf-rot, 0deg));
+  mix-blend-mode: multiply;
+  opacity: .92;
+  pointer-events: none;
+}
+.m-gongfang .gf-stamp.is-drop {
+  animation: gf-drop 520ms var(--ease) both;
+}
+@keyframes gf-drop {
+  0% { transform: translateY(-40px) scale(1.6) rotate(var(--gf-rot, 0deg)); opacity: 0; }
+  60% { transform: translateY(0) scale(.96) rotate(var(--gf-rot, 0deg)); opacity: .95; }
+  100% { transform: translateY(0) scale(1) rotate(var(--gf-rot, 0deg)); opacity: .92; }
+}
+
+/* ---------- 颜色里的汉字 ---------- */
+.m-gongfang .gf-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--sp-3);
+}
+.m-gongfang .gf-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  transition: transform 250ms var(--ease), border-color 250ms var(--ease);
+}
+.m-gongfang .gf-swatch:hover { transform: translateY(-2px); }
+.m-gongfang .gf-swatch:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.m-gongfang .gf-swatch[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink) inset;
+}
+.m-gongfang .gf-swatch-chip {
+  display: block;
+  width: 100%;
+  height: 56px;
+  border-radius: var(--r-s);
+  border: 1px solid var(--line);
+}
+.m-gongfang .gf-swatch-name { font-size: var(--fs-2); }
+.m-gongfang .gf-swatch-py { font-size: var(--fs-0); }
+.m-gongfang .gf-detail-chip {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--r-m);
+  border: 1px solid var(--line);
+  flex: none;
+}
+.m-gongfang .gf-color-detail p { margin: 0; }
+
+.m-gongfang .gf-silk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.m-gongfang .gf-silk-btn {
+  font-family: var(--font-kai);
+  font-size: var(--fs-4);
+  min-width: 52px;
+  min-height: 52px;
+  justify-content: center;
+}
+.m-gongfang .gf-silk-btn.is-bad { animation: gf-shake 300ms var(--ease); }
+@keyframes gf-shake {
+  0%, 100% { transform: translateX(0); }
+  33% { transform: translateX(-4px); }
+  66% { transform: translateX(4px); }
+}
+
+@media (max-width: 480px) {
+  .m-gongfang .gf-paper { min-height: 280px; }
+  .m-gongfang .gf-stamp { width: 96px; height: 96px; }
+  .m-gongfang .gf-book { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+  .m-gongfang .gf-book-item { padding: var(--sp-3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-gongfang .gf-part,
+  .m-gongfang .gf-swatch { transition: none; }
+  .m-gongfang .gf-stamp.is-drop,
+  .m-gongfang .gf-silk-btn.is-bad { animation: none; }
+  .m-gongfang .gf-swatch:hover { transform: none; }
+}

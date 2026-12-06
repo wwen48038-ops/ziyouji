@@ -1,0 +1,97 @@
+/* 笔记本模块样式：所有选择器以 .m-biji 开头 */
+.m-biji .m-biji__spacer { flex: 1 1 auto; }
+.m-biji .m-biji__tip { color: var(--ink-3); border-left: 3px solid var(--jin); padding-left: var(--sp-3); }
+/* 存不了时的提醒（role="note"）：朱红边框和浅朱底色，和答错提示 .is-bad 同一套配色，要一眼看到 */
+.m-biji .m-biji__tip[role="note"] { margin: 0; color: var(--ink); border: 1px solid var(--zhu); border-left-width: 4px; background: rgba(196, 55, 44, .1); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-s); }
+.m-biji .m-biji__tip[role="note"] b { color: var(--zhu); }
+.m-biji .m-biji__listhead .zy-h2 { margin: 0; }
+.m-biji .m-biji__copyarea:empty { display: none; }
+.m-biji .m-biji__copyarea .zy-textarea { width: 100%; box-sizing: border-box; }
+
+.m-biji .m-biji__pane > [hidden] { display: none !important; }
+
+/* 笔记卡片 */
+.m-biji .m-biji__note { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.m-biji .m-biji__notetitle { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.m-biji .m-biji__notemain { display: flex; gap: var(--sp-4); align-items: flex-start; min-width: 0; }
+.m-biji .m-biji__notebody { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; flex: 1 1 auto; }
+.m-biji .m-biji__notechar {
+  flex: 0 0 auto; width: 64px; height: 64px; font-size: var(--fs-5); line-height: 1;
+  font-family: var(--font-kai); color: var(--ink); background: var(--paper-2);
+  border: 1px solid var(--line); border-radius: var(--r-s); cursor: pointer;
+  transition: transform 200ms var(--ease);
+}
+.m-biji .m-biji__notechar:hover { transform: translateY(-2px); }
+.m-biji .m-biji__notemeta { font-size: var(--fs-0); }
+.m-biji .m-biji__form .zy-input,
+.m-biji .m-biji__form .zy-textarea,
+.m-biji .m-biji__note .zy-input,
+.m-biji .m-biji__note .zy-textarea { width: 100%; box-sizing: border-box; }
+
+/* 生字本 */
+.m-biji .m-biji__explain .zy-p { margin: 0; font-size: var(--fs-3); }
+.m-biji .m-biji__stage { display: flex; justify-content: center; align-items: center; min-height: 190px; }
+.m-biji .m-biji__bigchar { font-family: var(--font-kai); font-size: 120px; line-height: 1; color: var(--ink); }
+.m-biji .m-biji__fav { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); text-align: center; }
+.m-biji .m-biji__favchar {
+  font-family: var(--font-kai); font-size: 56px; line-height: 1.1; color: var(--ink);
+  background: none; border: 0; border-radius: var(--r-s); padding: var(--sp-1) var(--sp-3); cursor: pointer;
+}
+.m-biji .m-biji__favchar:hover { color: var(--accent); }
+.m-biji .m-biji__dots { display: inline-flex; gap: 5px; }
+.m-biji .m-biji__dots i {
+  display: block; width: 9px; height: 9px; border-radius: 50%;
+  border: 1px solid var(--ink-3); background: transparent;
+}
+.m-biji .m-biji__dots i.is-on { background: var(--accent); border-color: var(--accent); }
+
+/* 学霸笔记 */
+.m-biji .m-biji__xblist { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--sp-1); line-height: 1.7; }
+.m-biji .m-biji__xb .zy-h3 { margin: 0; }
+/* 用 inline-block 而不是 nowrap：一组放不下一整行时仍可在组内折行，不会撑破卡片 */
+.m-biji .m-biji__nw { display: inline-block; }
+
+/* 印章墙 */
+.m-biji .m-biji__sealcount { color: var(--zhu); margin: 0; }
+.m-biji .m-biji__slot { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); text-align: center; }
+.m-biji .m-biji__seal {
+  width: 104px; height: 104px; box-sizing: border-box; border-radius: var(--r-s);
+  display: flex; align-items: center; justify-content: center; padding: var(--sp-2);
+  border: 2px dashed var(--paper-3); color: var(--ink-3); opacity: .7;
+}
+.m-biji .m-biji__seal.is-got {
+  background: var(--zhu); color: var(--paper); border: 3px double var(--paper); opacity: 1;
+  box-shadow: 0 0 0 2px var(--zhu); transform: rotate(-3deg);
+  transition: transform 300ms var(--ease);
+}
+.m-biji .m-biji__seal.is-got:hover { transform: rotate(0deg) scale(1.04); }
+.m-biji .m-biji__sealname {
+  font-family: var(--font-brush); writing-mode: vertical-rl; font-size: var(--fs-2);
+  line-height: 1.15; letter-spacing: 2px; max-height: 88px; overflow: hidden;
+}
+/* 5 个字：缩小一号、去掉字距，正好排成一列 */
+.m-biji .m-biji__sealname.is-long { font-size: var(--fs-1); letter-spacing: 0; }
+/* 6 个字及以上：每列 3 个字，排成整齐的两列 */
+.m-biji .m-biji__sealname.is-2col { max-height: 60px; }
+
+/* 键盘焦点 */
+.m-biji button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .m-biji .m-biji__notemain { flex-direction: column; }
+  /* 手机上时间单独占一行，“编辑”“删除”一起靠右排在下一行，不再把“删除”孤零零挤到左下角 */
+  .m-biji .m-biji__notemeta > .zy-muted { flex: 1 1 100%; }
+  .m-biji .m-biji__bigchar { font-size: 96px; }
+  /* 375px 屏内容区约 335px，差 1px 放不下两列 160px，印章墙和生字本变成一列、页面拉得很长；手机上改为每格至少 140px */
+  .m-biji .m-biji__wall,
+  .m-biji .m-biji__favgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  /* 印章方块只有 104px 宽：印章墙每格至少 120px 就够，320px 小屏也能排两列 */
+  .m-biji .m-biji__wall { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-biji .m-biji__notechar,
+  .m-biji .m-biji__seal.is-got { transition: none; }
+  .m-biji .m-biji__notechar:hover { transform: none; }
+  .m-biji .m-biji__seal.is-got:hover { transform: rotate(-3deg); }
+}

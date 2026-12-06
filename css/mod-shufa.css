@@ -1,0 +1,87 @@
+/* 书法长廊 shufa —— 只用设计令牌变量 */
+.m-shufa .msf-tabs { max-width: 100%; overflow-x: auto; }
+.m-shufa .msf-pane { animation: msf-rise 400ms var(--ease) both; }
+.m-shufa .msf-pane[hidden] { display: none; }
+.m-shufa .msf-grid { align-items: stretch; }
+
+/* 1. 五种字体 */
+.m-shufa .msf-ti { display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-shufa .msf-ti__head { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+.m-shufa .msf-ti__name { margin: 0; font-size: var(--fs-5); line-height: 1.1; color: var(--ink); }
+.m-shufa .msf-ti__feat { margin: 0; }
+.m-shufa .msf-dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); font-size: var(--fs-1); }
+.m-shufa .msf-dl dt { color: var(--ink-3); font-family: var(--font-ui); font-size: var(--fs-0); padding-top: 2px; white-space: nowrap; }
+.m-shufa .msf-dl dd { margin: 0; color: var(--ink-2); }
+.m-shufa .msf-sample-wrap { display: flex; align-items: center; gap: var(--sp-3); margin-top: auto; }
+.m-shufa .msf-sample { width: 104px; flex: 0 0 104px; display: flex; align-items: center; justify-content: center; font-size: 72px; }
+.m-shufa .msf-sample-wrap .zy-fine { margin: 0; }
+.m-shufa .msf-tip { margin: auto 0 0; padding-top: var(--sp-2); border-top: 1px dashed var(--line); color: var(--ink-3); }
+
+/* 2. 永字八法 */
+.m-shufa .msf-explain p { margin: 0; }
+.m-shufa .msf-explain { display: flex; flex-direction: column; gap: var(--sp-2); }
+.m-shufa .msf-left { align-items: center; }
+.m-shufa .msf-tian { scroll-margin-top: calc(var(--nav-h, 52px) + var(--sp-3)); margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+.m-shufa .msf-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.m-shufa .msf-stage svg { max-width: 100%; height: auto; }
+.m-shufa .msf-fallback { font-size: 180px; color: var(--ink); }
+.m-shufa .msf-noanim { margin: 0; text-align: center; }
+.m-shufa .msf-ctrl { justify-content: center; }
+.m-shufa .msf-fas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+@media (max-width: 480px) { .m-shufa .msf-fas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.m-shufa .msf-fa { display: flex; align-items: baseline; justify-content: center; gap: 2px; min-width: 0; padding-left: var(--sp-2); padding-right: var(--sp-2); }
+.m-shufa .msf-fa__name { font-size: var(--fs-3); line-height: 1.2; }
+.m-shufa .msf-fa__bh { font-size: var(--fs-0); white-space: nowrap; }
+.m-shufa .msf-fa:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.m-shufa .msf-prog { margin: 0; }
+.m-shufa .msf-info { display: flex; flex-direction: column; gap: var(--sp-2); min-height: 150px; }
+.m-shufa .msf-info p { margin: 0; }
+.m-shufa .msf-info__head { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.m-shufa .msf-info__char { font-size: var(--fs-5); line-height: 1; color: var(--zhu); }
+
+/* 3. 书法家的故事 */
+.m-shufa .msf-story { display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-shufa .msf-story > * { margin: 0; }
+.m-shufa .msf-story .zy-h3 { font-size: var(--fs-4); }
+.m-shufa .msf-learn { margin: 0; margin-top: auto; padding-top: var(--sp-3); border-top: 1px dashed var(--line); color: var(--ink-2); font-size: var(--fs-1); }
+
+/* 4. 写字的规矩 */
+.m-shufa .msf-rule { display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-shufa .msf-rule > * { margin: 0; }
+.m-shufa .msf-list, .m-shufa .msf-steps { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--fs-2); color: var(--ink-2); }
+.m-shufa .msf-list b, .m-shufa .msf-steps b { color: var(--ink); font-family: var(--font-kai); margin-right: 2px; }
+.m-shufa .msf-bao { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.m-shufa .msf-bao__item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--sp-2); border: 1px solid var(--line); border-radius: var(--r-s); text-align: center; min-width: 0; }
+.m-shufa .msf-bao__char { font-size: var(--fs-4); line-height: 1.1; color: var(--zhe); }
+.m-shufa .msf-bao__name { font-weight: 600; font-size: var(--fs-1); }
+
+.m-shufa .msf-today { display: flex; flex-direction: column; gap: var(--sp-4); }
+.m-shufa .msf-today > * { margin: 0; }
+.m-shufa .msf-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: var(--sp-3); }
+.m-shufa .msf-check {
+  display: flex; align-items: center; gap: var(--sp-3); min-width: 0; text-align: left;
+  padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m);
+  border: 1px solid var(--line-night, var(--night-2)); background: transparent; color: var(--on-night);
+  font-family: var(--font-ui); font-size: var(--fs-1); cursor: pointer;
+  transition: background-color 250ms var(--ease), border-color 250ms var(--ease);
+}
+.m-shufa .msf-check:hover { border-color: var(--jin); }
+.m-shufa .msf-check:focus-visible { outline: 2px solid var(--jin); outline-offset: 2px; }
+.m-shufa .msf-check__box {
+  flex: 0 0 22px; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--on-night-2);
+  display: inline-flex; align-items: center; justify-content: center; position: relative;
+  transition: background-color 250ms var(--ease), border-color 250ms var(--ease);
+}
+.m-shufa .msf-check.is-on { background: var(--night-2); border-color: var(--jin); }
+.m-shufa .msf-check.is-on .msf-check__box { background: var(--jin); border-color: var(--jin); }
+.m-shufa .msf-check.is-on .msf-check__box::after {
+  content: ""; width: 6px; height: 11px; border: solid var(--night); border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+@keyframes msf-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-shufa .msf-pane { animation: none; }
+  .m-shufa .msf-check, .m-shufa .msf-check__box { transition: none; }
+}

@@ -1,0 +1,59 @@
+/* 年级字表（“课本同步”里的一个页签）：只用设计令牌，选择器都以 .m-nianji 开头 */
+.m-nianji .m-nianji__dim { opacity: .5; }
+@media (max-width: 760px) { .m-nianji .zy-chip { min-height: 40px; } } /* 手机上年级、册、单元的选择按钮也要好点 */
+.m-nianji .m-nianji__find { align-items: center; gap: var(--sp-2); }
+.m-nianji .m-nianji__findinput { width: 7.5em; padding: 6px 12px; font-family: var(--font-kai); text-align: center; }
+.m-nianji .m-nianji__findout { gap: var(--sp-2); align-items: center; flex-basis: 100%; }
+.m-nianji .m-nianji__findout:empty { display: none; }
+.m-nianji .m-nianji__head { gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+.m-nianji .m-nianji__bookhead { align-items: baseline; }
+.m-nianji .m-nianji__bookname { font-size: var(--fs-5); line-height: 1.2; }
+.m-nianji .m-nianji__okk { border-color: var(--ok); color: var(--accent); }
+.m-nianji .m-nianji__src { max-width: 46em; }
+.m-nianji .m-nianji__src a { color: var(--accent); text-underline-offset: 3px; }
+.m-nianji .m-nianji__units { gap: var(--sp-2); }
+.m-nianji .m-nianji__unithead { align-items: center; padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
+.m-nianji .m-nianji__unithead .zy-h3 { margin-right: auto; }
+.m-nianji .m-nianji__lesson { display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-nianji .m-nianji__lhead { gap: var(--sp-2); }
+.m-nianji .m-nianji__ltitle { font-size: var(--fs-2); font-weight: 600; }
+.m-nianji .m-nianji__extras { gap: var(--sp-2); align-items: center; padding-top: var(--sp-3); border-top: 1px dashed var(--line); }
+
+.m-nianji .m-nianji__cardwrap { position: sticky; top: calc(var(--nav-h, 52px) + 8px); z-index: 5; }
+/* 打开字卡时焦点会落在这层外框上（好让键盘接着走到字卡里的按钮），外框本身不画焦点线 */
+.m-nianji .m-nianji__cardwrap:focus { outline: none; }
+/* 自动滚到字卡、小测时，留出顶部导航栏的高度，免得开头被挡住 */
+.m-nianji .m-nianji__cardwrap, .m-nianji .m-nianji__body { scroll-margin-top: calc(var(--nav-h, 52px) + 8px); }
+.m-nianji .m-nianji__card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-5); align-items: center; background: var(--paper); box-shadow: 0 16px 40px -24px rgba(14, 29, 36, .6); }
+.m-nianji .m-nianji__tian { width: 168px; max-width: 40vw; }
+.m-nianji .m-nianji__info { gap: var(--sp-2); }
+.m-nianji .m-nianji__big { font-size: var(--fs-5); line-height: 1; }
+.m-nianji .m-nianji__tip { font-size: var(--fs-1); color: var(--ink-2); }
+@media (max-width: 560px) {
+  .m-nianji .m-nianji__cardwrap { position: static; }
+  .m-nianji .m-nianji__card { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+
+.m-nianji .m-nianji__points ul { margin-top: var(--sp-2); font-size: var(--fs-1); padding-left: 1.2em; }
+.m-nianji .m-nianji__points li + li { margin-top: 4px; }
+
+.m-nianji .m-nianji__quiz { display: flex; flex-direction: column; gap: var(--sp-4); align-items: flex-start; max-width: 560px; }
+.m-nianji .m-nianji__quiz .zy-progress { width: 100%; }
+.m-nianji .m-nianji__qtop { width: 100%; justify-content: space-between; }
+.m-nianji .m-nianji__qpy { font-family: var(--font-ui); font-size: var(--fs-4); letter-spacing: .06em; color: var(--accent); }
+.m-nianji .m-nianji__qword { font-size: var(--fs-5); line-height: 1.3; }
+.m-nianji .m-nianji__blank { color: var(--zhu); }
+.m-nianji .m-nianji__qans { width: 150px; }
+.m-nianji .m-nianji__miss { font-size: var(--fs-4); letter-spacing: .1em; }
+
+.m-nianji .m-nianji__text { display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-nianji .m-nianji__text > .zy-row { align-items: baseline; gap: var(--sp-2); }
+.m-nianji .m-nianji__excell { gap: var(--sp-2); align-items: flex-start; }
+.m-nianji .m-nianji__ex { display: flex; flex-direction: column; gap: var(--sp-2); width: 100%; text-align: left; font: inherit; color: inherit; }
+.m-nianji .m-nianji__exzi { font-size: var(--fs-4); line-height: 1.1; color: var(--accent); }
+.m-nianji .m-nianji__quote { font-size: var(--fs-3); line-height: 1.6; }
+.m-nianji .m-nianji__hl { background: none; color: var(--zhu); border-bottom: 2px solid var(--zhu); padding: 0 1px; }
+.m-nianji .m-nianji__back { font-family: var(--font-serif); font-size: var(--fs-1); color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: var(--sp-2); display: flex; flex-direction: column; gap: 4px; }
+.m-nianji .m-nianji__word { padding: var(--sp-4); display: flex; flex-direction: column; gap: 4px; }
+.m-nianji .m-nianji__wzi { font-size: var(--fs-4); line-height: 1.2; }
+.m-nianji .m-nianji__foot { max-width: 46em; }

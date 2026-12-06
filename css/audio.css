@@ -1,0 +1,222 @@
+/* 《字游记》播放器样式：只用设计令牌变量 */
+.zy-player {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  font-family: var(--font-ui);
+  color: var(--on-night);
+  --zy-beat: 0.9s;
+}
+
+/* 收起态：小条 */
+.zy-player .zy-player__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  max-width: 220px;
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-1);
+  background: var(--night);
+  border: 1px solid var(--jin);
+  border-radius: var(--r-l);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.zy-player button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.zy-player button:focus-visible,
+.zy-player input:focus-visible {
+  outline: 2px solid var(--jin);
+  outline-offset: 2px;
+}
+.zy-player button:disabled { cursor: default; opacity: 0.5; }
+
+.zy-player .zy-player__play {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--jin);
+  background: var(--night-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+/* 播放三角 / 暂停双竖线，用边框画，不用图片 */
+.zy-player .zy-player__icon {
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--jin);
+}
+.zy-player.is-playing .zy-player__icon {
+  margin-left: 0;
+  width: 10px;
+  height: 12px;
+  border-width: 0 3px;
+  border-color: var(--jin);
+}
+
+.zy-player .zy-player__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-kai);
+  font-size: var(--fs-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zy-player .zy-player__more {
+  flex: none;
+  background: transparent;
+  border: 0;
+  padding: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-0);
+  color: var(--on-night-2);
+  border-radius: var(--r-s);
+}
+.zy-player .zy-player__more:hover { color: var(--jin); }
+
+/* 随节拍起伏的小竖条（只在播放时出现） */
+.zy-player .zy-player__eq {
+  display: none;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.zy-player.is-playing .zy-player__eq { display: inline-flex; }
+.zy-player .zy-player__eq i {
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: var(--jin);
+  border-radius: 2px;
+  transform-origin: bottom;
+  transform: scaleY(0.35);
+  animation: zy-player-eq var(--zy-beat) var(--ease, ease-in-out) infinite alternate;
+}
+.zy-player .zy-player__eq i:nth-child(2) { animation-delay: calc(var(--zy-beat) * -0.5); }
+.zy-player .zy-player__eq i:nth-child(3) { animation-delay: calc(var(--zy-beat) * -0.25); animation-duration: calc(var(--zy-beat) * 2); }
+.zy-player .zy-player__eq i:nth-child(4) { animation-delay: calc(var(--zy-beat) * -0.75); }
+@keyframes zy-player-eq {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+
+/* 展开面板：显示在小条上方 */
+.zy-player .zy-player__panel {
+  order: -1;
+  box-sizing: border-box;
+  width: min(320px, 92vw);
+  max-width: min(320px, 92vw);
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: var(--sp-4);
+  background: var(--night);
+  border: 1px solid var(--jin);
+  border-radius: var(--r-m);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.zy-player .zy-player__panel[hidden] { display: none; }
+
+.zy-player .zy-player__label {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-0);
+  color: var(--jin);
+  letter-spacing: 0.1em;
+}
+.zy-player .zy-player__label + .zy-player__notes,
+.zy-player .zy-player__label + .zy-player__list { margin-top: 0; }
+
+.zy-player .zy-player__list {
+  list-style: none;
+  margin: 0 0 var(--sp-4);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.zy-player .zy-player__track {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--night-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-s);
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+}
+.zy-player .zy-player__track:hover { border-color: var(--on-night-2); }
+.zy-player .zy-player__track[aria-pressed="true"] { border-color: var(--jin); }
+.zy-player .zy-player__tname { font-family: var(--font-kai); font-size: var(--fs-2); }
+.zy-player .zy-player__tmeta { font-size: var(--fs-0); color: var(--jin); align-self: center; }
+.zy-player .zy-player__tdesc { grid-column: 1 / -1; font-size: var(--fs-0); color: var(--on-night-2); line-height: 1.5; }
+
+.zy-player .zy-player__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-1);
+}
+.zy-player .zy-player__vol input { flex: 1; min-width: 0; accent-color: var(--jin); }
+.zy-player .zy-player__sfx input { width: 18px; height: 18px; margin: 0; accent-color: var(--jin); }
+
+.zy-player .zy-player__notes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-2);
+}
+.zy-player .zy-player__note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: var(--sp-2) 0;
+  background: var(--night-2);
+  border: 1px solid var(--line, var(--on-night-2));
+  border-radius: var(--r-s);
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+}
+.zy-player .zy-player__note:hover { border-color: var(--jin); }
+.zy-player .zy-player__note:active { transform: scale(0.94); }
+.zy-player .zy-player__nchar { font-family: var(--font-kai); font-size: var(--fs-3); line-height: 1.2; }
+.zy-player .zy-player__npy { font-size: var(--fs-0); color: var(--jin); }
+.zy-player .zy-player__nsol { font-size: 11px; color: var(--on-night-2); }
+
+.zy-player .zy-player__fine {
+  margin: 0;
+  font-size: var(--fs-0);
+  line-height: 1.6;
+  color: var(--on-night-2);
+}
+.zy-player .zy-player__nosound { margin: 0; font-size: var(--fs-1); color: var(--on-night-2); }
+
+/* 手机上收起态只留播放键和“展开”，曲名在展开面板里看 */
+@media (max-width: 480px) {
+  .zy-player .zy-player__title { display: none; }
+}
+/* “展开”按钮加高，手指好点 */
+.zy-player .zy-player__more { min-height: 36px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zy-player .zy-player__eq i { animation: none; transform: scaleY(0.6); }
+  .zy-player .zy-player__eq i:nth-child(2) { transform: scaleY(1); }
+  .zy-player .zy-player__eq i:nth-child(3) { transform: scaleY(0.4); }
+  .zy-player .zy-player__eq i:nth-child(4) { transform: scaleY(0.8); }
+  .zy-player .zy-player__track,
+  .zy-player .zy-player__note { transition: none; }
+  .zy-player .zy-player__note:active { transform: none; }
+}

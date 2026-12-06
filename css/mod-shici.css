@@ -1,0 +1,170 @@
+/* 《字游记》shici 诗词飞花令 */
+
+.m-shici .m-shici__wrap { min-width: 0; }
+.m-shici [hidden] { display: none !important; }
+
+/* 介绍与令字 */
+.m-shici .m-shici__intro { max-width: 720px; }
+.m-shici .m-shici__intro .zy-p { margin: 0; }
+.m-shici .m-shici__chips { gap: var(--sp-2); }
+.m-shici .m-shici__chip { min-width: 48px; min-height: 48px; justify-content: center; font-family: var(--font-kai); font-size: var(--fs-3); }
+
+/* 高亮令字 / 要看的字 */
+.m-shici .m-shici__hl,
+.m-shici .m-shici__key {
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 700;
+}
+.m-shici .m-shici__key {
+  color: var(--zhu);
+  border-bottom: 2px solid currentColor;
+  padding: 0 1px;
+}
+
+/* 看全部 */
+.m-shici .m-shici__body > .zy-muted { margin: 0 0 var(--sp-3); }
+.m-shici .m-shici__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.m-shici .m-shici__item { display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-shici .m-shici__line { margin: 0; font-size: var(--fs-3); line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+.m-shici .m-shici__src { margin: 0; overflow-wrap: anywhere; }
+
+/* 闯一轮 */
+.m-shici .m-shici__play { max-width: 760px; }
+.m-shici .m-shici__play .zy-p { margin: 0; }
+.m-shici .m-shici__bar { justify-content: space-between; }
+.m-shici .m-shici__opts { display: grid; gap: var(--sp-3); }
+.m-shici .m-shici__opt {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  min-height: 52px;
+  padding: var(--sp-3) var(--sp-4);
+  font-family: var(--font-kai);
+  font-size: var(--fs-3);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+}
+.m-shici .m-shici__opt:not(:disabled):hover { transform: translateY(-2px); }
+.m-shici .m-shici__opt:disabled { cursor: default; opacity: 1; }
+.m-shici .m-shici__opt:disabled:not(.is-ok):not(.is-bad) { opacity: .55; }
+.m-shici .m-shici__info { display: flex; flex-direction: column; gap: var(--sp-2); }
+.m-shici .m-shici__info:empty { display: none; }
+.m-shici .m-shici__end { max-width: 560px; align-items: flex-start; }
+.m-shici .m-shici__end .zy-p,
+.m-shici .m-shici__end .zy-eyebrow { margin: 0; }
+.m-shici .m-shici__score { margin: 0; font-size: var(--fs-5); color: var(--ink); line-height: 1.2; }
+
+/* 古今字卡片 */
+.m-shici .m-shici__gjcard { display: flex; flex-direction: column; gap: var(--sp-3); }
+.m-shici .m-shici__gjline { margin: 0; font-size: var(--fs-3); line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+.m-shici .m-shici__dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-3); align-items: baseline; }
+.m-shici .m-shici__dl dt { font-family: var(--font-ui); font-size: var(--fs-0); color: var(--ink-3); white-space: nowrap; }
+.m-shici .m-shici__dl dd { margin: 0; color: var(--ink); font-size: var(--fs-1); }
+.m-shici .m-shici__dl dt:first-of-type + dd { color: var(--zhu); font-weight: 600; }
+
+/* 诗签 */
+.m-shici .m-shici__qwrap { align-items: start; }
+.m-shici .m-shici__sel { width: 100%; max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+.m-shici .m-shici__tone { gap: var(--sp-2); }
+.m-shici .m-shici__swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+.m-shici .m-shici__swatch--xuan { background: var(--paper); }
+.m-shici .m-shici__swatch--qing { background: var(--qing); }
+.m-shici .m-shici__swatch--lv { background: var(--lv); }
+.m-shici .m-shici__swatch--zhe { background: var(--zhe); }
+
+.m-shici .m-shici__qstage { display: flex; justify-content: center; padding: var(--sp-4) 0; min-width: 0; }
+.m-shici .m-shici__qian {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  width: fit-content;
+  max-width: 100%;
+  min-height: 340px;
+  min-width: min(100%, 200px);
+  justify-content: center;
+  padding: var(--sp-6) var(--sp-5) var(--sp-8);
+  border-radius: var(--r-s);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -24px var(--ink), inset 0 0 0 6px var(--paper-2);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  transition: background .4s var(--ease), color .4s var(--ease);
+}
+/* 顶上的穿绳小孔 */
+.m-shici .m-shici__qian::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--paper-3);
+  box-shadow: inset 0 1px 2px var(--ink-3);
+}
+.m-shici .m-shici__qian--qing { background: var(--qing); color: var(--paper); box-shadow: 0 18px 40px -24px var(--ink), inset 0 0 0 6px var(--night-2); }
+.m-shici .m-shici__qian--lv { background: var(--lv); color: var(--paper); box-shadow: 0 18px 40px -24px var(--ink), inset 0 0 0 6px var(--night-2); }
+.m-shici .m-shici__qian--zhe { background: var(--zhe); color: var(--paper); box-shadow: 0 18px 40px -24px var(--ink), inset 0 0 0 6px var(--night-2); }
+
+.m-shici .m-shici__qtext {
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  font-family: var(--font-brush);
+  font-size: var(--fs-4);
+  line-height: 1.5;
+  letter-spacing: .12em;
+}
+.m-shici .m-shici__qcol { display: block; }
+.m-shici .m-shici__qp { font-family: var(--font-serif); }
+.m-shici .m-shici__qsign {
+  writing-mode: vertical-rl;
+  align-self: flex-end;
+  font-family: var(--font-kai);
+  font-size: var(--fs-0);
+  letter-spacing: .1em;
+  opacity: .85;
+  max-height: 300px;
+}
+.m-shici .m-shici__qseal {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  writing-mode: vertical-rl;
+  padding: 6px 2px;
+  font-size: var(--fs-0);
+}
+
+/* 焦点 */
+.m-shici button:focus-visible,
+.m-shici select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* 手机 */
+@media (max-width: 520px) {
+  .m-shici .m-shici__qian { padding: var(--sp-5) var(--sp-4) var(--sp-8); gap: var(--sp-3); }
+  .m-shici .m-shici__qtext { font-size: var(--fs-3); }
+  .m-shici .m-shici__opt { font-size: var(--fs-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-shici .m-shici__opt,
+  .m-shici .m-shici__qian { transition: none; }
+  .m-shici .m-shici__opt:not(:disabled):hover { transform: none; }
+}
