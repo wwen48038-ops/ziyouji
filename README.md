@@ -15,4 +15,5 @@
 
 - 笔顺动画：开源项目 Hanzi Writer（MIT 许可，全文见 `js/hanzi-writer.LICENSE.txt`）。
 - 笔画数据：来自 Make Me a Hanzi，字形源自文鼎字体（Arphic Public License，全文见 `data/ARPHICPL.TXT`，说明见 `data/STROKES-README.txt`）。
+- 字卡里的“字形”说明：整理自 Make Me a Hanzi 的字典数据（源自 Unihan 与 CJKlib，GNU LGPL 许可，第 3 版或更新版本），经过筛选和改写；来源与改动见 `data/ZIKA-README.txt`，许可全文见 `data/MMAH-LGPL.txt`、`data/MMAH-COPYING.txt`。字卡是程序整理的，没有经过语文老师审校；和课本、老师讲的不一样时，以课本和老师为准。
 - 古文字图形为手绘示意；背景音乐由程序用五声音阶现场合成；提到的影视剧只作学习举例，版权归原权利人。

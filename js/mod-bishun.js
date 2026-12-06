@@ -318,7 +318,11 @@
 
   function renderInfo(ch) {
     R.info.textContent = '';
-    R.info.appendChild(h('div', { class: 'm-bishun__big zy-kai', 'aria-hidden': 'true' }, ch));
+    // 拼音写在大字上面（课本写字表里的字用课本的读音，其余的用基础字卡的读音）
+    var zi = ZY.zika ? ZY.zika.info(ch) : null;
+    R.info.appendChild(h('div', { class: 'm-bishun__zi' },
+      zi && zi.py ? h('span', { class: 'zy-pinyin m-bishun__py' }, zi.py) : null,
+      h('div', { class: 'm-bishun__big zy-kai', 'aria-hidden': 'true' }, ch)));
     var acts = h('div', { class: 'zy-row' },
       ZY.ui.speakBtn(ch),
       ZY.ui.favBtn(ch),
@@ -338,6 +342,13 @@
         class: 'zy-btn zy-btn--ghost', type: 'button',
         onclick: function () { ZY.go('ziyuan', { char: ch }); }
       }, '去字源馆看它的来历'));
+    }
+    // 基础字卡：组词、字形结构、在课本哪一课。放在播放按钮的下面，手机上不会把按钮挤远
+    if (R.zika) {
+      R.zika.textContent = '';
+      var card = ZY.zika ? ZY.zika.node(ch) : null;
+      if (card) R.zika.appendChild(card);
+      R.zika.hidden = !card;
     }
   }
 
@@ -477,6 +488,7 @@
 
     R.summary = h('div', { class: 'zy-card m-bishun__summary', 'aria-live': 'polite', hidden: 'hidden' });
     R.info = h('div', { class: 'zy-stack m-bishun__info' });
+    R.zika = h('div', { class: 'm-bishun__zika', hidden: 'hidden' });
     var done = ZY.store.get('bishun.done', []);
     R.doneInfo = h('p', { class: 'zy-fine' }, Array.isArray(done) && done.length ? ('已经描完 ' + done.length + ' 个字') : '');
 
@@ -487,7 +499,8 @@
       h('div', { class: 'zy-row' },
         h('span', { class: 'zy-muted' }, '速度'), R.speedBtns, R.outlineBtn),
       R.summary,
-      R.doneInfo
+      R.doneInfo,
+      R.zika
     );
   }
 

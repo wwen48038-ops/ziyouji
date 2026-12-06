@@ -84,6 +84,9 @@
     if (!hits.length) {
       els.findOut.appendChild(h('span', { class: 'zy-muted' }, '小学十二册的写字表里没有“' + ch + '”。它可能只要求会认，或者是初中才学的字。'));
       els.findOut.appendChild(h('button', { type: 'button', class: 'zy-btn zy-btn--sm', onclick: function () { ZY.go('bishun', { char: ch }); } }, '去笔顺堂看看这个字'));
+      // 写字表里没有的字，也给一张基础字卡（拼音、组词、字形）
+      var zk = ZY.zika ? ZY.zika.node(ch, { head: true }) : null;
+      if (zk) els.findOut.appendChild(zk);
       return;
     }
     els.findOut.appendChild(h('span', { class: 'zy-muted' }, '“' + ch + '”要求会写，在：'));
@@ -102,6 +105,7 @@
     els.card.hidden = false;
     opener = from || null;
     var say = c.w || c.c;
+    var zx = ZY.zika ? ZY.zika.lines(c.c) : [];
     els.card.appendChild(h('div', { class: 'zy-card m-nianji__card' },
       h('div', { class: 'm-nianji__tian' }, ZY.ui.tian(c.c, { size: 168, animate: true })),
       h('div', { class: 'zy-stack m-nianji__info' },
@@ -111,6 +115,7 @@
           h('span', { class: 'zy-tag' }, '点田字格看笔顺')),
         c.w ? h('p', { class: 'zy-p' }, '组词：', h('b', { class: 'zy-kai' }, c.w)) : null,
         c.lesson ? h('p', { class: 'zy-muted' }, '出自：' + c.lesson) : null,
+        zx.length ? h('p', { class: 'zy-muted m-nianji__zixing' }, '字形：' + zx.join(''), h('span', { class: 'zy-fine' }, '（程序整理，未经老师审校）')) : null,
         c.t ? h('p', { class: 'm-nianji__tip' }, h('span', { class: 'zy-seal' }, '留心'), ' ' + c.t) : null,
         h('div', { class: 'zy-row' },
           ZY.ui.speakBtn(say), ZY.ui.favBtn(c.c),
@@ -366,7 +371,7 @@
       el.appendChild(els.body);
       el.appendChild(h('p', { class: 'zy-fine m-nianji__foot' },
         footText(),
-        '拼音、组词、小提示和字义的白话解释是另外加的，不是课本原文。教材正在分年级换新版（四、五、六年级和九年级的下册 2027 年春换），请以手里的课本为准。'));
+        '拼音、组词、小提示和字义的白话解释是另外加的，不是课本原文；字卡里“字形”一行是程序根据开源字典整理的，未经老师审校。教材正在分年级换新版（四、五、六年级和九年级的下册 2027 年春换），请以手里的课本为准。'));
       pickDefault();
       render();
     },

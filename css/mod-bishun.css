@@ -102,6 +102,17 @@
 }
 
 /* 右侧信息与控制 */
+.m-bishun .m-bishun__zi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-1);
+}
+.m-bishun .m-bishun__py {
+  font-size: var(--fs-3);
+  line-height: 1.2;
+  letter-spacing: .06em;
+}
 .m-bishun .m-bishun__big {
   font-size: var(--fs-5);
   line-height: 1;
